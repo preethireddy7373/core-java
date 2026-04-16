@@ -1,0 +1,222 @@
+1.Explain constructor chaining using this() with example
+ans: constructor chaining means calling one constructor from another constructor in same class using this keyword. to reuse the code and avoid the duplicate codes.
+
+Example:
+
+class Student {
+    String name;
+    int age;
+
+    
+    Student(String n, int a) {
+        name = n;
+        age = a;
+    }
+
+    void display() {
+        System.out.println("Name: " + name + ", Age: " + age);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        
+        Student s1 = new Student("Arya", 20);
+        Student s2 = new Student("Baba", 22);
+
+        s1.display();
+        s2.display();
+    }
+}
+	
+
+
+2. Explain default values assigned to instance variables in java with example?
+
+ans: java we create instance variables inside a class but outside method, java automatically assign the default values when if we are dont initialize it.
+
+example:
+
+These examples are automatically assign by JVM and applies only for instance variables and local variables.
+
+Long
+int
+double
+Character
+Boolean
+Object reference
+Byte
+Short
+
+
+
+3. Write a java program to perform CRUD operation in an array
+create an array
+read/display elements
+update an elements
+delete an elements
+
+ans: 
+class Amazon
+{
+String CategoryNames[] = new String[21];
+int index;
+	
+public boolean addCategoryNames(String categoryName)
+	{
+	boolean isAddedCategoryNames = false;
+	if(categoryName != null && !categoryName.isEmpty())
+{
+		CategoryNames[index++] = categoryName;
+		isAddedCategoryNames = true;
+	}else
+		System.out.println(categoryName +"is not valid");
+	return isAddedCategoryNames;
+	}
+	
+	public void getCategoryNames()
+	{
+		System.out.println("Amazon Category Names are...");
+		for(String names : CategoryNames)
+		System.out.println(names);
+	}
+	
+	
+public String getCategoryByNames(String categoryNamee)
+	{
+		String name = null;
+		for(String category : CategoryNames)
+		{
+			if(category == categoryNamee)
+			{
+				name = category;
+				
+			}
+		}
+		if(name == null)
+			System.out.println("\n"+ categoryNamee +" is not found ");
+			
+		return name;			
+	}
+	
+	
+public boolean updateCategoryName(String existingCategoryName, String updatedCategoryName)
+	{
+		boolean isCategoryUpdated = false;
+		for(int index=0; index<CategoryNames.length; index++)
+		{
+			if(CategoryNames[index] == existingCategoryName)
+			{
+				CategoryNames[index] = updatedCategoryName;
+				isCategoryUpdated = true;
+			}
+		}
+		if(isCategoryUpdated == false)
+		{
+			System.out.println(existingCategoryName + " is not found ");
+		}
+		
+		return isCategoryUpdated;
+	}
+
+public boolean deletecategory(String categoryName)
+	{
+		boolean isCategoryDeleted = false;
+
+		for(int index = 0; index < CategoryNames.length; index++)
+		{
+			if(CategoryNames[index] != null && CategoryNames[index].equals(categoryName))
+			{
+				CategoryNames[index] = null;
+				isCategoryDeleted = true;
+				break;
+			}
+		}
+
+		if(isCategoryDeleted == false)
+		{
+			System.out.println("\n" + categoryName + " is not found");
+		}
+
+		return isCategoryDeleted;
+	}
+}
+
+4. write a program to demonstrate a default constructor
+ans: class Hospital{
+
+	int id;
+	String name;
+
+	Hospital()
+	{
+		id=01;
+		name="forkis";
+	
+	void display()
+	{
+	System.out.println("ID:"+id);
+	System.out.println("NAME:"+name);
+
+	public static void main(String[] args)
+	{
+	Hospital hospital=new Hospital();
+	hospital.dispaly();
+	}
+
+}
+}
+}
+
+
+5. write a program using a parameterized constructor?
+class Student {
+    String name;
+    int age;
+
+    
+    Student(String n, int a) {
+        name = n;
+        age = a;
+    }
+
+    void display() {
+        System.out.println("Name: " + name + ", Age: " + age);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        
+        Student s1 = new Student("Arya", 20);
+        Student s2 = new Student("bavya", 22);
+
+        s1.display();
+        s2.display();
+    }
+}
+
+
+6. what is a constructor in java? who provide the default constructor?
+ans: Constructor is a special type of method that declared same name as class name it does not have any return type is called constructor.
+
+JVM provide a default constructor automatic.
+
+
+7. can a constructor have a return type? why?
+
+ans: Constructor does not have any return type. because it's a function not a method type.
+
+
+8. give a real world example of a has-a realationship?
+ans:
+has a relation means one object contain another object it is implement
+
+ex: student has a address
+
+library has a many books
+
+college has a many departments.
+
+
+
